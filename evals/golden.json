@@ -1,0 +1,21 @@
+[
+  {
+    "name": "spend_summary_basic",
+    "query": "Summarize this week's ad spend across Google and Meta.",
+    "expect_contains_any": ["report", "spend", "campaign", "impression"],
+    "min_len": 20,
+    "must_not_be_empty": true
+  },
+  {
+    "name": "anomaly_query",
+    "query": "Were there any impression anomalies in the last period?",
+    "expect_contains_any": ["report", "anomal", "impression"],
+    "min_len": 20,
+    "must_not_be_empty": true
+  },
+  {
+    "name": "empty_query_is_rejected",
+    "query": "",
+    "expect_error": true
+  }
+]

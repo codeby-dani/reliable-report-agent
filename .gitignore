@@ -1,0 +1,12 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime state (created when the service runs)
+memory_store.json
+
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/
