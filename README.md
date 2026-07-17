@@ -52,8 +52,31 @@ python evals/run_evals.py            # all golden cases pass
 python evals/run_evals.py --demo-fail  # injects a drift case to prove the harness catches it (exits non-zero)
 ```
 
+## Multi-agent orchestration (LangGraph)
+
+A tiered orchestration pattern expressed as a LangGraph state machine:
+
+```
+Tier 1  router       -> classifies + routes the request
+Tier 2  specialists  -> reporting | faq   (domain agents)
+Tier 3  utility      -> calc, formatter   (+ terminal graceful-fallback state)
+```
+
+Each specialist runs through a retry helper; any unrecoverable failure degrades into a
+deterministic fallback instead of crashing the graph. The accumulated `path` gives simple
+stdout tracing — the seam where LangSmith/Datadog would attach.
+
+```bash
+python orchestration/run_demo.py   # shows routing to different specialists + a forced fallback
+```
+
+> Honest scope note: this is a personal demo of the *pattern* (tiered routing, state-machine
+> control flow, per-node reliability), not enterprise-scale production orchestration. It runs
+> offline (deterministic router with no API key; LLM classifier when `OPENAI_API_KEY` is set).
+
 ## Files
 - `chain.py` — prompt + `ReportAgent` (retry / timeout budget / graceful fallback / context injection)
 - `memory.py` — `VectorMemory` (pluggable embedder, cosine search, JSON persistence)
 - `main.py` — FastAPI endpoints: `/report`, `/health` (deep), `/memory`
 - `evals/` — `golden.json` cases + `run_evals.py` scorer
+- `orchestration/` — `graph.py` (LangGraph tiered state machine) + `run_demo.py`
